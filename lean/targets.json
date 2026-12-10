@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101332-2E7B-chen-chen-step-m-eulerian-parity-positivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $m\\in\\{-3,-4,-5\\}$, consider functions $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$ with $T(n,1)=T(n,n)=1$ for every $n\\ge 1$ and\n$$\nT(n,k)=\\bigl(m(n-k)+1\\bigr)T(n-1,k-1)+\\bigl(m(k-1)+1\\bigr)T(n-1,k)\n$$\nwhenever $1<k<n$.\n\nShow that for each of the three steps such a function exists and that every such function satisfies $T(n,k)\\ge 0$ for every positive even $n$ and every $k$ with $1\\le k\\le n$.",
+          "title": "Chen and Chen’s even-row nonnegativity conjectures for step-m Eulerian triangles",
+          "value": "At each interior position, both coefficients in the recurrence are negative for these three steps, so the signs of triangle entries depend on the interaction between consecutive rows."
+        },
+        "zh": {
+          "statement": "对每个 $m\\in\\{-3,-4,-5\\}$，考虑函数 $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$。对每个 $n\\ge 1$，要求 $T(n,1)=T(n,n)=1$。当 $1<k<n$ 时，要求\n$$\nT(n,k)=\\bigl(m(n-k)+1\\bigr)T(n-1,k-1)+\\bigl(m(k-1)+1\\bigr)T(n-1,k).\n$$\n\n证明对三个步长中的每一个，满足上述条件的函数都存在，且每个这样的函数在任意正偶数行 $n$ 的每一列 $1\\le k\\le n$ 都满足 $T(n,k)\\ge 0$。",
+          "title": "Xin Chen 与 Yudian Chen 的步长 m 欧拉三角形偶数行非负性猜想",
+          "value": "这三个步长的内点递推中两个系数均为负，因此三角形项的符号取决于相邻两行之间的递推关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xin Chen",
+          "Yudian Chen"
+        ],
+        "locator": "OEIS A392664, A392665 and A392666, COMMENTS, the even-row nonnegativity conjectures for m = −3, −4 and −5, respectively. The boundary values and recurrence are given in FORMULA.",
+        "path": "README.md",
+        "prior_credit": "Xin Chen and Yudian Chen posed the three conjectures in OEIS. The TrureTuring project proves their conjunction, with existence for each step, in D5.S1.Recurrence.Algebraic.ChenChenParityPositivity.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "6872e67b0d6baf0cac3969afb08ed3ec3fc55cfd",
+        "sha256": "850cfe74796aa8f02c9a538c433b1141f813b8428be77c5c5e0b8e4dbf933819"
+      },
+      "state": "preparing",
+      "target_digest": "a9c434adc862af299328b4b14ca2507b457c71de6b61e11fa9b686cb8f04e924"
+    }
+  }
 }
