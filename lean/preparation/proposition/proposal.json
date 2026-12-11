@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $m\\in\\{-3,-4,-5\\}$",
+      "id": "three-fixed-steps",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ChenChenStepMEulerian.ParityPositivity (-3) ∧\n    ChenChenStepMEulerian.ParityPositivity (-4) ∧\n    ChenChenStepMEulerian.ParityPositivity (-5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "functions $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$",
+      "id": "integer-triangle",
+      "lean_fragment": "def ChenChenStepMEulerian.Source (m : ℤ) (T : ℕ → ℕ → ℤ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$T(n,1)=T(n,n)=1$ for every $n\\ge 1$",
+      "id": "row-endpoints",
+      "lean_fragment": "  (∀ n, 1 ≤ n → T n 1 = 1 ∧ T n n = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(n,k)=\\bigl(m(n-k)+1\\bigr)T(n-1,k-1)+\\bigl(m(k-1)+1\\bigr)T(n-1,k)\n$$\nwhenever $1<k<n$.",
+      "id": "interior-recurrence",
+      "lean_fragment": "  ∀ n k, 1 < k → k < n →\n    T n k = (m * ((n : ℤ) - (k : ℤ)) + 1) * T (n - 1) (k - 1) +\n      (m * ((k : ℤ) - 1) + 1) * T (n - 1) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each of the three steps such a function exists",
+      "id": "existence-for-each-step",
+      "lean_fragment": "  (∃ T, ChenChenStepMEulerian.Source m T) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every such function satisfies $T(n,k)\\ge 0$ for every positive even $n$ and every $k$ with $1\\le k\\le n$.",
+      "id": "even-row-nonnegativity",
+      "lean_fragment": "    ∀ T, ChenChenStepMEulerian.Source m T → ∀ n, 1 ≤ n → Even n →\n      ∀ k, 1 ≤ k → k ≤ n → 0 ≤ T n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The triangle consists of the positions $1\\le k\\le n$. Row zero and positions outside the triangle can take arbitrary integer values.",
+      "id": "unconstrained-extension",
+      "lean_fragment": "def ChenChenStepMEulerian.Source (m : ℤ) (T : ℕ → ℕ → ℤ) : Prop :=\n  (∀ n, 1 ≤ n → T n 1 = 1 ∧ T n n = 1) ∧\n  ∀ n k, 1 < k → k < n →\n    T n k = (m * ((n : ℤ) - (k : ℤ)) + 1) * T (n - 1) (k - 1) +\n      (m * ((k : ℤ) - 1) + 1) * T (n - 1) k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6872e67b0d6baf0cac3969afb08ed3ec3fc55cfd",
+  "reading": {
+    "en": {
+      "contribution": "At each step the frozen Lean target asserts existence and universal nonnegativity over every source solution and every legal column of every positive even row.",
+      "credit": "Xin Chen and Yudian Chen are credited for the OEIS conjectures. The TrureTuring project is credited for the formal proof of the conjunction at the pinned result declaration.",
+      "motivation": "Both recurrence coefficients are negative at interior positions for the three steps. The conjectures ask whether the entries of every positive even row are nonnegative.",
+      "statement": "For each $m\\in\\{-3,-4,-5\\}$, consider functions $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$ with $T(n,1)=T(n,n)=1$ for every $n\\ge 1$ and\n$$\nT(n,k)=\\bigl(m(n-k)+1\\bigr)T(n-1,k-1)+\\bigl(m(k-1)+1\\bigr)T(n-1,k)\n$$\nwhenever $1<k<n$.\n\nShow that for each of the three steps such a function exists and that every such function satisfies $T(n,k)\\ge 0$ for every positive even $n$ and every $k$ with $1\\le k\\le n$.",
+      "title": "Chen and Chen’s even-row nonnegativity conjectures for step-m Eulerian triangles"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个步长分别要求整数值递推解存在，再断言每个递推解在所有正偶数行的合法列中均非负。",
+      "credit": "三条 OEIS 猜想归于 Xin Chen 和 Yudian Chen。固定版本中给出三项合取证明的 result 声明归于 TrureTuring。",
+      "motivation": "三个步长的内点递推中，两个系数均为负。猜想询问所有正偶数行的各项是否都非负。",
+      "statement": "对每个 $m\\in\\{-3,-4,-5\\}$，考虑函数 $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$。对每个 $n\\ge 1$，要求 $T(n,1)=T(n,n)=1$。当 $1<k<n$ 时，要求\n$$\nT(n,k)=\\bigl(m(n-k)+1\\bigr)T(n-1,k-1)+\\bigl(m(k-1)+1\\bigr)T(n-1,k).\n$$\n\n证明对三个步长中的每一个，满足上述条件的函数都存在，且每个这样的函数在任意正偶数行 $n$ 的每一列 $1\\le k\\le n$ 都满足 $T(n,k)\\ge 0$。",
+      "title": "Xin Chen 与 Yudian Chen 的步长 m 欧拉三角形偶数行非负性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101332-2E7B-chen-chen-step-m-eulerian-parity-positivity",
+  "review_scope": {
+    "boundary_cases": "The row-one endpoints coincide, row two has no interior, and row zero and positions outside the triangle are unconstrained.",
+    "correspondence": {
+      "conclusion": "At each of the three steps, a source solution exists and every source solution is nonnegative across every positive even row.",
+      "correspondence": "The frozen manuscript and both decoded languages preserve the step set, array type, endpoints, recurrence, existence and universal conclusion of the Lean target.",
+      "definitions": "The integer-valued triangle has unit endpoints and the literal two-term recurrence with predecessors at columns k−1 and k of row n−1.",
+      "hypotheses": "Endpoint equations require 1 ≤ n. Interior equations require 1 < k < n. The conclusion assumes Source, a positive even row and 1 ≤ k ≤ n.",
+      "reviewer": "site-review-IFKYET2FEIhyzG7zIaPs-Wsr8QjRviEpyfr9KfF9niE",
+      "scope": "The three cited conjectures are bundled as a conjunction with explicit existence per step and nonnegativity on triangular positions.",
+      "source_statement": "A392664 COMMENTS and FORMULA record the −3 conjecture and recurrence. Its CROSSREFS and the fixed dossier identify the −4 and −5 companions."
+    },
+    "dependencies": "The target imports Mathlib and defines the source conditions locally. The separate solution cites the pinned TrureTuring result with the same unfolded proposition.",
+    "domains": "The step and entries are integers and the row and column indices are natural numbers.",
+    "nonvacuity": "The explicit existence conjunct supplies a source solution at each step. Row two is the first eligible row.",
+    "preparer": "site-publication-6872e67b0d6baf0cac3969afb08ed3ec3fc55cfd",
+    "reviewer": "site-review-IFKYET2FEIhyzG7zIaPs-Wsr8QjRviEpyfr9KfF9niE",
+    "source_sha256": "850cfe74796aa8f02c9a538c433b1141f813b8428be77c5c5e0b8e4dbf933819",
+    "target_digest": "a9c434adc862af299328b4b14ca2507b457c71de6b61e11fa9b686cb8f04e924"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xin Chen",
+      "Yudian Chen"
+    ],
+    "locator": "OEIS A392664, A392665 and A392666, COMMENTS, the even-row nonnegativity conjectures for m = −3, −4 and −5, respectively. The boundary values and recurrence are given in FORMULA.",
+    "path": "README.md",
+    "prior_credit": "Xin Chen and Yudian Chen posed the three conjectures in OEIS. The TrureTuring project proves their conjunction, with existence for each step, in D5.S1.Recurrence.Algebraic.ChenChenParityPositivity.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "6872e67b0d6baf0cac3969afb08ed3ec3fc55cfd",
+    "sha256": "850cfe74796aa8f02c9a538c433b1141f813b8428be77c5c5e0b8e4dbf933819"
+  },
+  "source_digest": "850cfe74796aa8f02c9a538c433b1141f813b8428be77c5c5e0b8e4dbf933819",
+  "sources": {
+    "README.md": {
+      "sha256": "850cfe74796aa8f02c9a538c433b1141f813b8428be77c5c5e0b8e4dbf933819"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The boundary values and interior recurrence of the integer triangle. -/\ndef ChenChenStepMEulerian.Source (m : ℤ) (T : ℕ → ℕ → ℤ) : Prop :=\n  (∀ n, 1 ≤ n → T n 1 = 1 ∧ T n n = 1) ∧\n  ∀ n k, 1 < k → k < n →\n    T n k = (m * ((n : ℤ) - (k : ℤ)) + 1) * T (n - 1) (k - 1) +\n      (m * ((k : ℤ) - 1) + 1) * T (n - 1) k\n\n/-- Existence and nonnegativity on every positive even row of every solution. -/\ndef ChenChenStepMEulerian.ParityPositivity (m : ℤ) : Prop :=\n  (∃ T, ChenChenStepMEulerian.Source m T) ∧\n    ∀ T, ChenChenStepMEulerian.Source m T → ∀ n, 1 ≤ n → Even n →\n      ∀ k, 1 ≤ k → k ≤ n → 0 ≤ T n k\n\n/-- The three conjectures in OEIS A392664, A392665 and A392666. -/\ndef wishpool_target_prop : Prop :=\n  ChenChenStepMEulerian.ParityPositivity (-3) ∧\n    ChenChenStepMEulerian.ParityPositivity (-4) ∧\n    ChenChenStepMEulerian.ParityPositivity (-5)\n",
+    "state": "preparing",
+    "target_digest": "a9c434adc862af299328b4b14ca2507b457c71de6b61e11fa9b686cb8f04e924"
+  },
+  "target_id": "proposition"
+}

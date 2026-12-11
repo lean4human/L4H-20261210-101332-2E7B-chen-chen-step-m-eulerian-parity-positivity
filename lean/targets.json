@@ -24,6 +24,30 @@
           "value": "这三个步长的内点递推中两个系数均为负，因此三角形项的符号取决于相邻两行之间的递推关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The row-one endpoints coincide, row two has no interior, and row zero and positions outside the triangle are unconstrained.",
+        "correspondence": {
+          "conclusion": "At each of the three steps, a source solution exists and every source solution is nonnegative across every positive even row.",
+          "correspondence": "The frozen manuscript and both decoded languages preserve the step set, array type, endpoints, recurrence, existence and universal conclusion of the Lean target.",
+          "definitions": "The integer-valued triangle has unit endpoints and the literal two-term recurrence with predecessors at columns k−1 and k of row n−1.",
+          "hypotheses": "Endpoint equations require 1 ≤ n. Interior equations require 1 < k < n. The conclusion assumes Source, a positive even row and 1 ≤ k ≤ n.",
+          "reviewer": "site-review-IFKYET2FEIhyzG7zIaPs-Wsr8QjRviEpyfr9KfF9niE",
+          "scope": "The three cited conjectures are bundled as a conjunction with explicit existence per step and nonnegativity on triangular positions.",
+          "source_statement": "A392664 COMMENTS and FORMULA record the −3 conjecture and recurrence. Its CROSSREFS and the fixed dossier identify the −4 and −5 companions."
+        },
+        "dependencies": "The target imports Mathlib and defines the source conditions locally. The separate solution cites the pinned TrureTuring result with the same unfolded proposition.",
+        "domains": "The step and entries are integers and the row and column indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "17b106985ecdae39b015456ebcf9bbe9ea4e948efe2a74c97d6a36561287d55d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b106ad9d7b7ae0d4990b2748f3e7a4f9f76f0f2e3df55c0c0f4fa76e1841fc7"
+        },
+        "nonvacuity": "The explicit existence conjunct supplies a source solution at each step. Row two is the first eligible row.",
+        "preparer": "site-publication-6872e67b0d6baf0cac3969afb08ed3ec3fc55cfd",
+        "reviewer": "site-review-IFKYET2FEIhyzG7zIaPs-Wsr8QjRviEpyfr9KfF9niE",
+        "source_sha256": "850cfe74796aa8f02c9a538c433b1141f813b8428be77c5c5e0b8e4dbf933819",
+        "target_digest": "a9c434adc862af299328b4b14ca2507b457c71de6b61e11fa9b686cb8f04e924"
+      },
       "source": {
         "authors": [
           "Xin Chen",
@@ -35,7 +59,7 @@
         "revision": "6872e67b0d6baf0cac3969afb08ed3ec3fc55cfd",
         "sha256": "850cfe74796aa8f02c9a538c433b1141f813b8428be77c5c5e0b8e4dbf933819"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9c434adc862af299328b4b14ca2507b457c71de6b61e11fa9b686cb8f04e924"
     }
   }

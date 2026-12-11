@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each conjunct starts at positive rows. The parameter list has exactly the three specified members.",
+      "clause": "three-fixed-steps",
+      "conclusion": "At each fixed step the proposition includes existence and nonnegativity for every source solution at the stated positions.",
+      "definitions": "Each of the three components uses the same integer-parameterized ParityPositivity definition.",
+      "dependencies": "The target uses the local ParityPositivity definition. The proof cites a separately imported theorem of the conjunction.",
+      "hypotheses": "For each step, Source imposes unit endpoints and uses that fixed integer in both recurrence coefficients.",
+      "nonvacuity": "Each specialization includes an explicit witness requirement for its own source recurrence.",
+      "quantifiers": "The finite universal assertion is written as one separate conjunct for each step −3, −4 and −5.",
+      "scope_and_credit": "A392664 FORMULA and CROSSREFS identify the steps. The fixed dossier records the companion conjectures in A392665 and A392666. The conjectures are credited to Xin Chen and Yudian Chen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural indices include zero. Every position constrained by the source has both coordinates at least one.",
+      "clause": "integer-triangle",
+      "conclusion": "The existence requirement and universal nonnegativity assertion concern the same type of integer-valued array.",
+      "definitions": "The curried Lean type ℕ → ℕ → ℤ represents the same functions as the manuscript product domain.",
+      "dependencies": "Lean natural numbers and integer arithmetic express the recurrence on this domain.",
+      "hypotheses": "The boundary equations and recurrence restrict the values at the occupied triangle positions.",
+      "nonvacuity": "The target explicitly requires an array that satisfies Source and quantifies universally over such arrays.",
+      "quantifiers": "At each step the statement ranges over total functions of a natural row index and a natural column index.",
+      "scope_and_credit": "The integer triangle follows the OEIS recurrence. Curried total functions represent the triangular data by extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row one the two endpoints are the same entry. Row two has both endpoints and an empty interior.",
+      "clause": "row-endpoints",
+      "conclusion": "The first part of Source fixes both endpoint values to one in every positive row.",
+      "definitions": "The left endpoint is T n 1 and the right endpoint is T n n. Each equals the integer one.",
+      "dependencies": "The boundary equations use the triangle function, natural row order and integer equality.",
+      "hypotheses": "The positive-row guard applies to both equations in the Lean conjunction.",
+      "nonvacuity": "The condition permits the source examples of one entry at row one and two entries at row two.",
+      "quantifiers": "The pair of endpoint equalities holds for every natural row n with 1 ≤ n.",
+      "scope_and_credit": "The unit endpoints for n at least one appear in A392664 FORMULA, archived HTML line 259.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rows one and two have empty interiors. The first interior point, row three column two, has two valid predecessors.",
+      "clause": "interior-recurrence",
+      "conclusion": "The coefficient with n−k multiplies T(n−1,k−1), and the coefficient with k−1 multiplies T(n−1,k).",
+      "definitions": "The two coefficients are m(n−k)+1 and m(k−1)+1. Lean casts n and k to integers before coefficient subtraction.",
+      "dependencies": "The predecessor indices use natural subtraction, which agrees with subtraction of the positive indices under the guards.",
+      "hypotheses": "The guards are strict and ensure both predecessor entries belong to row n−1 inside the triangle.",
+      "nonvacuity": "The equation determines each interior entry from previously prescribed entries. Each step also requires a source witness.",
+      "quantifiers": "For all natural n and k in a source solution, the equation applies when 1 < k and k < n.",
+      "scope_and_credit": "A392664 FORMULA, archive line 261, gives the equation for −3. The fixed dossier Problem records the same schematic equation for all three steps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row one starts with its prescribed unit value and has no interior equation. Every defined interior point uses an earlier positive row.",
+      "clause": "existence-for-each-step",
+      "conclusion": "The first conjunct of ParityPositivity asserts the boundary and recurrence specification is attainable.",
+      "definitions": "The witness is an integer-valued array satisfying the endpoint and interior parts of Source for its step.",
+      "dependencies": "The frozen local Source is the witness condition. The pinned upstream claim has the identical existential clause.",
+      "hypotheses": "The witness uses the same row and column guards and can extend the defined triangle by any integer values.",
+      "nonvacuity": "Existence at each step ensures the implication over every solution has witnesses to its premise.",
+      "quantifiers": "A witness T is required inside each step conjunct. The quantifier permits the witness to depend on the step.",
+      "scope_and_credit": "The OEIS defines its triangles recursively. The frozen manuscript and fixed dossier make existence explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row two is the first eligible row. The column interval includes both endpoints of every positive even row.",
+      "clause": "even-row-nonnegativity",
+      "conclusion": "Every permitted entry is asserted to be nonnegative for each of the three steps.",
+      "definitions": "Lean Even n expresses the row parity. The source inequality T(n,k) ≥ 0 is written 0 ≤ T n k.",
+      "dependencies": "The universal inequality uses Source and natural parity. The upstream result has the same weak inequality.",
+      "hypotheses": "The universal assertion assumes Source, 1 ≤ n, Even n and both inclusive bounds on column k.",
+      "nonvacuity": "Each step includes an existence conjunct and the index domain includes, for example, row two column one.",
+      "quantifiers": "For every Source solution T and every positive even n, the statement ranges over every natural k with 1 ≤ k ≤ n.",
+      "scope_and_credit": "A392664 COMMENTS at line 214 proposes the inequality and reports checks through row 400. The target quantifies over every positive even row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In row one only column one is constrained. Column zero and columns beyond the end of each row are free.",
+      "clause": "unconstrained-extension",
+      "conclusion": "The source equations depend only on legal positions and permit arbitrary integer values outside the triangle.",
+      "definitions": "Legal positions satisfy 1 ≤ k ≤ n. A total function remains defined even at row zero.",
+      "dependencies": "The restriction follows from the source equation guards and the column bound of the parity conclusion.",
+      "hypotheses": "Endpoint equations require positive n and interior equations require 1 < k < n, so both predecessors are legal.",
+      "nonvacuity": "Any integer-valued extension of a source triangle supplies the same source data on the occupied triangle.",
+      "quantifiers": "The source equalities quantify over legal triangle points and the universal conclusion concerns those same positions.",
+      "scope_and_credit": "The frozen README and fixed dossier Problem give this domain convention for the OEIS triangle.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b106ad9d7b7ae0d4990b2748f3e7a4f9f76f0f2e3df55c0c0f4fa76e1841fc7",
+  "repository": "lean4human/L4H-20261210-101332-2E7B-chen-chen-step-m-eulerian-parity-positivity",
+  "reviewer_operation": "site-review-IFKYET2FEIhyzG7zIaPs-Wsr8QjRviEpyfr9KfF9niE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Seven exact excerpts from the frozen README cover the three step values, the array type, both endpoints, the two-term recurrence, existence per step, the universal conclusion and the unconstrained extension. A392664 archive lines 214, 259 and 261 give the conjecture and definitions. Its line 338 and the fixed dossier Problem and Gap locate the −4 and −5 companion conjectures. The companion COMMENTS locations come from that fixed evidence. The source checks through row 400 are historical context. The frozen target and the pinned upstream result both cover all positive even rows.",
+  "source_digest": "850cfe74796aa8f02c9a538c433b1141f813b8428be77c5c5e0b8e4dbf933819",
+  "target_id": "proposition"
+}
